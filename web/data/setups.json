@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-10T12:05:07Z",
+  "generated": "2026-12-10T12:15:36Z",
   "as_of": "2026-12-08",
   "signals": [
     {
@@ -8,29 +8,29 @@
       "ticker": "GOLD",
       "direction": "SHORT",
       "grade": "A",
-      "score": -0.5279,
+      "score": -0.5199,
       "published": false,
       "entry": 3832.46,
       "sl": 4111.415,
       "tp": 3426.61,
       "rr": 1.455,
       "atr": 115.9,
-      "reject_reason": "R:R 1.45 < 1.5; base-rate: for få uavhengige analoger (n_eff=23 < 30; n=39); hit-rate nedre CI 22% < 55%; expectancy +0.16R < 0.30R; expectancy CI inkluderer ≤0 (-0.31R)",
+      "reject_reason": "R:R 1.45 < 1.5; base-rate: for få uavhengige analoger (n_eff=24 < 30; n=40); hit-rate nedre CI 21% < 55%; expectancy +0.13R < 0.30R; expectancy CI inkluderer ≤0 (-0.33R)",
       "base_rate": {
-        "n": 39,
-        "hit_rate": 0.3846,
+        "n": 40,
+        "hit_rate": 0.375,
         "hit_rate_ci": [
-          0.2163,
-          0.5859
+          0.2116,
+          0.5729
         ],
-        "expectancy_r": 0.161,
+        "expectancy_r": 0.1319,
         "expectancy_ci": [
-          -0.3091,
-          0.6311
+          -0.3283,
+          0.5921
         ],
         "passes": false,
-        "reason": "for få uavhengige analoger (n_eff=23 < 30; n=39); hit-rate nedre CI 22% < 55%; expectancy +0.16R < 0.30R; expectancy CI inkluderer ≤0 (-0.31R)",
-        "n_eff": 23
+        "reason": "for få uavhengige analoger (n_eff=24 < 30; n=40); hit-rate nedre CI 21% < 55%; expectancy +0.13R < 0.30R; expectancy CI inkluderer ≤0 (-0.33R)",
+        "n_eff": 24
       },
       "scenario": {
         "engine": "scenario",
@@ -59,8 +59,8 @@
         {
           "name": "series_spread_percentile",
           "ok": true,
-          "score": -0.9246,
-          "detail": "DGS10-T10YIE = +2.89 (p96)"
+          "score": -0.9017,
+          "detail": "DGS10-T10YIE = +2.88 (p95)"
         },
         {
           "name": "momentum",
@@ -551,6 +551,85 @@
       ]
     },
     {
+      "instrument": "EURUSD",
+      "ticker": "EURUSD",
+      "direction": "SHORT",
+      "grade": "B",
+      "score": -0.3272,
+      "published": false,
+      "entry": 1.08928,
+      "sl": 1.128527,
+      "tp": 1.07897,
+      "rr": 0.263,
+      "atr": 0.006349,
+      "reject_reason": "R:R 0.26 < 1.5; base-rate: hit-rate nedre CI 55% < 55%; expectancy +0.06R < 0.30R; expectancy CI inkluderer ≤0 (-0.05R)",
+      "base_rate": {
+        "n": 67,
+        "hit_rate": 0.7015,
+        "hit_rate_ci": [
+          0.5472,
+          0.8204
+        ],
+        "expectancy_r": 0.0567,
+        "expectancy_ci": [
+          -0.0546,
+          0.1681
+        ],
+        "passes": false,
+        "reason": "hit-rate nedre CI 55% < 55%; expectancy +0.06R < 0.30R; expectancy CI inkluderer ≤0 (-0.05R)",
+        "n_eff": 40
+      },
+      "scenario": {
+        "engine": "scenario",
+        "n_paths": 2000,
+        "prob_tp": 0.556,
+        "prob_sl": 0.041,
+        "prob_time": 0.403,
+        "expectancy_r": -0.0121,
+        "expectancy_ci": [
+          -0.0286,
+          0.0044
+        ],
+        "horizon": 30,
+        "cone": {
+          "p05": -0.0307,
+          "p25": -0.0132,
+          "median": -0.0016,
+          "p75": 0.0102,
+          "p95": 0.0287,
+          "prob_up": 0.466
+        }
+      },
+      "data_quality": "ok",
+      "history_years": 15.5,
+      "drivers": [
+        {
+          "name": "series_spread_percentile",
+          "ok": true,
+          "score": -0.6763,
+          "detail": "DGS10-IRLTLT01DEM156N = +1.59 (p84)"
+        },
+        {
+          "name": "momentum",
+          "ok": true,
+          "score": -0.6766,
+          "detail": "DGS2 21d-endring +0.37 (z=+0.82)"
+        },
+        {
+          "name": "cot_spec_net_percentile",
+          "ok": true,
+          "score": -0.141,
+          "detail": "EURUSD spec-net p43"
+        },
+        {
+          "name": "level_percentile",
+          "ok": true,
+          "score": 0.5342,
+          "detail": "VIXCLS nivå 15.7 = p23"
+        }
+      ]
+    },
+    {
       "instrument": "Sugar",
       "ticker": "Sugar",
       "direction": "LONG",
@@ -879,85 +958,6 @@
       ]
     },
     {
-      "instrument": "EURUSD",
-      "ticker": "EURUSD",
-      "direction": "SHORT",
-      "grade": "B",
-      "score": -0.2667,
-      "published": false,
-      "entry": 1.08928,
-      "sl": 1.128527,
-      "tp": 1.07897,
-      "rr": 0.263,
-      "atr": 0.006349,
-      "reject_reason": "R:R 0.26 < 1.5; base-rate: hit-rate nedre CI 51% < 55%; expectancy +0.04R < 0.30R; expectancy CI inkluderer ≤0 (-0.08R)",
-      "base_rate": {
-        "n": 60,
-        "hit_rate": 0.6667,
-        "hit_rate_ci": [
-          0.5098,
-          0.7937
-        ],
-        "expectancy_r": 0.036,
-        "expectancy_ci": [
-          -0.0809,
-          0.153
-        ],
-        "passes": false,
-        "reason": "hit-rate nedre CI 51% < 55%; expectancy +0.04R < 0.30R; expectancy CI inkluderer ≤0 (-0.08R)",
-        "n_eff": 39
-      },
-      "scenario": {
-        "engine": "scenario",
-        "n_paths": 2000,
-        "prob_tp": 0.556,
-        "prob_sl": 0.041,
-        "prob_time": 0.403,
-        "expectancy_r": -0.0121,
-        "expectancy_ci": [
-          -0.0286,
-          0.0044
-        ],
-        "horizon": 30,
-        "cone": {
-          "p05": -0.0307,
-          "p25": -0.0132,
-          "median": -0.0016,
-          "p75": 0.0102,
-          "p95": 0.0287,
-          "prob_up": 0.466
-        }
-      },
-      "data_quality": "ok",
-      "history_years": 15.5,
-      "drivers": [
-        {
-          "name": "series_spread_percentile",
-          "ok": true,
-          "score": -0.6754,
-          "detail": "DGS10-IRLTLT01DEM156N = +1.59 (p84)"
-        },
-        {
-          "name": "momentum",
-          "ok": true,
-          "score": -0.4357,
-          "detail": "DGS2 21d-endring +0.21 (z=+0.47)"
-        },
-        {
-          "name": "cot_spec_net_percentile",
-          "ok": true,
-          "score": -0.141,
-          "detail": "EURUSD spec-net p43"
-        },
-        {
-          "name": "level_percentile",
-          "ok": true,
-          "score": 0.5342,
-          "detail": "VIXCLS nivå 15.7 = p23"
-        }
-      ]
-    },
-    {
       "instrument": "Soybean",
       "ticker": "Soybean",
       "direction": "LONG",
@@ -1100,6 +1100,85 @@
           "ok": true,
           "score": 0.8077,
           "detail": "Cotton spec-net p90"
+        }
+      ]
+    },
+    {
+      "instrument": "Brent",
+      "ticker": "OIL BRENT",
+      "direction": "SHORT",
+      "grade": "NONE",
+      "score": -0.0846,
+      "published": false,
+      "entry": 89.18,
+      "sl": 93.721429,
+      "tp": 88.0,
+      "rr": 0.26,
+      "atr": 3.205714,
+      "reject_reason": "ingen grade (for svakt signal); R:R 0.26 < 1.5; base-rate: expectancy -0.01R < 0.30R; expectancy CI inkluderer ≤0 (-0.17R)",
+      "base_rate": {
+        "n": 66,
+        "hit_rate": 0.7879,
+        "hit_rate_ci": [
+          0.639,
+          0.8863
+        ],
+        "expectancy_r": -0.012,
+        "expectancy_ci": [
+          -0.1734,
+          0.1495
+        ],
+        "passes": false,
+        "reason": "expectancy -0.01R < 0.30R; expectancy CI inkluderer ≤0 (-0.17R)",
+        "n_eff": 40
+      },
+      "scenario": {
+        "engine": "scenario",
+        "n_paths": 2000,
+        "prob_tp": 0.6705,
+        "prob_sl": 0.3295,
+        "prob_time": 0.0,
+        "expectancy_r": -0.1604,
+        "expectancy_ci": [
+          -0.1864,
+          -0.1343
+        ],
+        "horizon": 30,
+        "cone": {
+          "p05": -0.2606,
+          "p25": -0.1142,
+          "median": -0.0066,
+          "p75": 0.1016,
+          "p95": 0.2728,
+          "prob_up": 0.484
+        }
+      },
+      "data_quality": "ok",
+      "history_years": 15.5,
+      "drivers": [
+        {
+          "name": "seasonal_anomaly",
+          "ok": true,
+          "score": 0.6723,
+          "detail": "WCESTUS1 vs sesong z=-0.81"
+        },
+        {
+          "name": "cot_spec_net_percentile",
+          "ok": true,
+          "score": -0.1154,
+          "detail": "Brent spec-net p44"
+        },
+        {
+          "name": "momentum",
+          "ok": true,
+          "score": -0.9189,
+          "detail": "DTWEXBGS 21d-endring +2.78 (z=+1.58)"
+        },
+        {
+          "name": "level_percentile",
+          "ok": true,
+          "score": -0.6768,
+          "detail": "OVX nivå 75.4 = p84"
         }
       ]
     },
@@ -1258,85 +1337,6 @@
           "ok": true,
           "score": -0.8333,
           "detail": "SP500 spec-net p8"
-        }
-      ]
-    },
-    {
-      "instrument": "Brent",
-      "ticker": "OIL BRENT",
-      "direction": "SHORT",
-      "grade": "NONE",
-      "score": -0.0497,
-      "published": false,
-      "entry": 89.18,
-      "sl": 93.721429,
-      "tp": 88.0,
-      "rr": 0.26,
-      "atr": 3.205714,
-      "reject_reason": "ingen grade (for svakt signal); R:R 0.26 < 1.5; base-rate: expectancy +0.02R < 0.30R; expectancy CI inkluderer ≤0 (-0.14R)",
-      "base_rate": {
-        "n": 54,
-        "hit_rate": 0.8148,
-        "hit_rate_ci": [
-          0.6624,
-          0.908
-        ],
-        "expectancy_r": 0.0221,
-        "expectancy_ci": [
-          -0.1377,
-          0.182
-        ],
-        "passes": false,
-        "reason": "expectancy +0.02R < 0.30R; expectancy CI inkluderer ≤0 (-0.14R)",
-        "n_eff": 37
-      },
-      "scenario": {
-        "engine": "scenario",
-        "n_paths": 2000,
-        "prob_tp": 0.6705,
-        "prob_sl": 0.3295,
-        "prob_time": 0.0,
-        "expectancy_r": -0.1604,
-        "expectancy_ci": [
-          -0.1864,
-          -0.1343
-        ],
-        "horizon": 30,
-        "cone": {
-          "p05": -0.2606,
-          "p25": -0.1142,
-          "median": -0.0066,
-          "p75": 0.1016,
-          "p95": 0.2728,
-          "prob_up": 0.484
-        }
-      },
-      "data_quality": "ok",
-      "history_years": 15.5,
-      "drivers": [
-        {
-          "name": "seasonal_anomaly",
-          "ok": true,
-          "score": 0.7722,
-          "detail": "WCESTUS1 vs sesong z=-1.03"
-        },
-        {
-          "name": "cot_spec_net_percentile",
-          "ok": true,
-          "score": -0.1154,
-          "detail": "Brent spec-net p44"
-        },
-        {
-          "name": "momentum",
-          "ok": true,
-          "score": -0.9189,
-          "detail": "DTWEXBGS 21d-endring +2.78 (z=+1.58)"
-        },
-        {
-          "name": "level_percentile",
-          "ok": true,
-          "score": -0.6768,
-          "detail": "OVX nivå 75.4 = p84"
         }
       ]
     },
