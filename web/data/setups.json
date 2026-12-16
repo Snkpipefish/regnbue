@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-16T13:51:17Z",
+  "generated": "2026-12-16T18:15:45Z",
   "as_of": "2026-12-14",
   "signals": [
     {
@@ -8,7 +8,7 @@
       "ticker": "Natural Gas",
       "direction": "SHORT",
       "grade": "A",
-      "score": -0.5183,
+      "score": -0.518,
       "published": false,
       "entry": 3.098,
       "sl": 3.162643,
@@ -65,7 +65,7 @@
         {
           "name": "degree_days_anomaly",
           "ok": true,
-          "score": -0.3816,
+          "score": -0.3809,
           "detail": "us_gas_demand 14d degree-days z=-0.40"
         },
         {
@@ -528,7 +528,7 @@
           "name": "frost_anomaly",
           "ok": true,
           "score": 0.0,
-          "detail": "brazil_sul_minas kaldeste natt 15.9°C (z=-0.15)"
+          "detail": "brazil_sul_minas kaldeste natt 15.8°C (z=-0.19)"
         },
         {
           "name": "rainfall_anomaly",
