@@ -338,6 +338,11 @@ def etf_flow(ctx: ScoreContext, params: dict) -> DriverResult:
     horizon = params.get("horizon_days", 63)
     if len(series) < horizon + 30:
         return _miss("etf_flow", params["ticker"], params)
+    # Ferskhets-gate: kilden er daglig (største historiske hull = 5 d), så eldre data betyr
+    # at innhentingen har stoppet — da faller driveren til NA framfor å gi gammel flyt som ny.
+    age = (date.fromisoformat(ctx.as_of) - date.fromisoformat(series[-1][0][:10])).days
+    if age > params.get("max_age_days", 14):
+        return _miss("etf_flow", f"{params['ticker']} beholdning {age}d gammel", params)
     vals = [v for _, v in series]
     rets = [(vals[i] - vals[i - horizon]) / vals[i - horizon]
             for i in range(horizon, len(vals)) if vals[i - horizon]]

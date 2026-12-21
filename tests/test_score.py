@@ -371,3 +371,17 @@ def test_grade_thresholds():
     assert grade_score(0.30).grade == "B"
     assert grade_score(0.10).direction == "NEUTRAL"
     assert grade_score(-0.6).direction == "SHORT"
+
+
+def test_etf_flow_stale_holdings_fall_to_na(conn):
+    # Innhentingen stoppet: siste beholdning er måneder eldre enn as_of → NA, ikke gammel flyt.
+    dates = _days(120)
+    for i, d in enumerate(dates):
+        conn.execute(
+            "INSERT INTO etf_holdings(ticker,date,tonnes_in_trust) VALUES (?,?,?)",
+            ("gld", d, 800.0 + i * 2.0),
+        )
+    stale_as_of = (date.fromisoformat(dates[-1]) + timedelta(days=60)).isoformat()
+    res = etf_flow(ScoreContext(conn, as_of=stale_as_of),
+                   {"ticker": "gld", "horizon_days": 63, "bull_when": "high"})
+    assert not res.ok

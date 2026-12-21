@@ -2,11 +2,25 @@
 
 > Oppdater denne ved slutten av hver økt. Et nytt kontekstvindu leser denne rett etter `CLAUDE.md`.
 
-**Sist oppdatert:** 2026-06-16 (intraday H1 testet — reversal dør i spread; EXP-2 avkreftet)
+**Sist oppdatert:** 2026-12-21 (ferskhets-fiks: update.sh henter nå alle 22 priser + all bias-data)
 **Nåværende fase:** MVP live, **fordeling-først produkt**. **Neste: GEX som vol-regime (SL/TP); bekreft EXP-1 forward-kvartal; rekalibrer swap. Alle retnings-edge-spor testet og avkreftet → fordelingen ER produktet.**
 **Live:** https://snkpipefish.github.io/regnbue/ · repo: github.com/Snkpipefish/regnbue (konto Snkpipefish)
 
 ---
+
+## FERSKHETS-FIKS (2026-12-21)
+Helsesjekk avdekket at `update.sh` bare hentet GOLD/EURUSD/Coffee; 18 instrumenter sto på priser
+fra 2026-05-28, og COT/VIX/HY/OVX/WTI-spot/utenlandske 10y sto på seed-datoen (mai). Siden viste
+likevel én felles «Beslutningsdato». Fikset:
+- `ctrader_prices --all` henter alle tickere med fingerprint (`fingerprint_tickers()`); brukt i `update.sh`.
+- `fetch.fred.MVP_SERIES` dekker nå ALLE FRED-serier fingerprintene bruker (14 stk).
+- `update.sh` kjører `setups.seed` først (idempotent, lese-only påfyll fra `bedrock.db`): COT, OVX,
+  NOAA_ONI, UNICA, ANP. Se DECISIONS 2026-12-21.
+- `etf_flow` har ferskhets-gate (`max_age_days`, standard 14): gammel beholdning → NA. Historikken
+  er uberørt (største hull i GLD/SLV-data = 5 d).
+- **ÅPENT: GLD/SLV-beholdning er utdatert (siste 2026-04-28)** — også i bedrock, der den lastes inn
+  manuelt fra CSV. Ingen automatisk kilde funnet (SPDR-arkivet er nå PDF, iShares gir HTML). Til
+  dette løses er `etf_flow` NA for gull/sølv, og scoren renormaliseres på de andre driverne.
 
 ## 🎯 NESTE OPPGAVE (for nytt vindu): tilpass hvert instrument som vi gjorde med sukker
 Mål: gi hvert instrument **ekte, instrument-spesifikke fundamentale drivere** (ikke generisk pris-trend),
@@ -258,12 +272,11 @@ Kjørt via `/tmp/oos_check.py`-mønster (= `validate.run` + agreement-variant). 
 - Makro: `python -m setups.fetch.fred` · vær: `python -m setups.fetch.weather`.
 - Scenario-ruting: `python -m setups.scenario_arbitrate` (krever `[fm]` for Chronos, ellers FHS-only).
 - Validering: `python -m setups.validate` (treg, ~30–60s/instr).
-- **NB: systemd-timeren er DEAKTIVERT** (slått av for å spare ressurser). Re-aktiver:
-  `systemctl --user enable --now setups.timer`.
+- systemd-timeren `setups.timer` er **AKTIV** (01:10/07:10/13:10/19:10 + 25 min etter boot).
 
 ## Tilstand
 - 22 instrumenter med pris (cleaned), COT, makro seedet i `data/regnbue.db` (git-ignorert, regenereres).
-- `ruff` rent, `pytest` **38 grønne + 1 skip**. Alt committet.
+- `ruff` rent, `pytest` **86 grønne + 2 skip**. Alt committet.
 - Pages live via GitHub Actions-deploy fra `web/`.
 
 ## Data / API (detaljer i `DATA_KARTLEGGING.md`)

@@ -22,7 +22,7 @@ FRED_URL = "https://api.stlouisfed.org/fred/series/observations"
 # God nabo: FRED rate-limiter pr API-nøkkel (120 req/min), og nøkkelen deles med
 # bedrock + cot-explorer. Vi sprer egne kall og backer av på 429 i stedet for å dø
 # (jf. update.sh: nett-steg er best-effort). Tallene er bevisst forsiktige siden
-# vi bare henter ~7 serier — koster < 10 s totalt.
+# vi bare henter ~14 serier — koster < 30 s totalt.
 REQUEST_SPACING_S = 1.0        # pause mellom serier
 MAX_RETRIES = 4               # forsøk pr serie ved 429/5xx
 BACKOFF_BASE_S = 5.0          # eksponentiell: 5, 10, 20, 40 s (om Retry-After mangler)
@@ -30,9 +30,14 @@ BACKOFF_BASE_S = 5.0          # eksponentiell: 5, 10, 20, 40 s (om Retry-After m
 # Standard MVP-serier — kun ekte FRED-id-er (matcher seed-id-ene 1:1).
 # DX-Y.NYB (DXY), GVZ (gull-vol), NOAA_ONI/IRI_ENSO (klima) er IKKE FRED i bedrock og
 # hentes av egne fetchere senere; her holder vi oss til FRED-arbeidshestene.
+# Dekker ALLE FRED-serier fingerprintene bruker — en serie som mangler her blir stående
+# på seed-datoen og gir stille utdatert bias (skjedde mai–des 2026).
 MVP_SERIES = [
     "DGS10", "DGS2", "T10YIE", "DTWEXBGS",
     "DEXUSEU", "DEXBZUS", "IRLTLT01DEM156N",
+    "IRLTLT01GBM156N", "IRLTLT01JPM156N", "IRLTLT01AUM156N",  # US−utland 10y (GBP/JPY/AUD)
+    "VIXCLS", "BAMLH0A0HYM2",                                  # risk-sentiment, HY-kreditt
+    "DCOILWTICO", "PSUGAISAUSDM",                              # WTI spot, IMF-sukker (etanol)
 ]
 
 

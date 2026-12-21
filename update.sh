@@ -16,6 +16,8 @@ fi
 
 # Fersk bias + nivå-data. Nettverkssteg er best-effort: feiler de (f.eks. token utløpt),
 # publiserer vi likevel på eksisterende data heller enn å blokkere.
+echo "[update] fyller på bias fra bedrock.db (COT, OVX, ENSO, UNICA — lese-only) …"
+$PY -m setups.seed || echo "[update] bedrock-påfyll feilet, fortsetter."
 echo "[update] henter makro (FRED) …"
 $PY -m setups.fetch.fred || echo "[update] FRED-fetch feilet, fortsetter."
 echo "[update] henter energi-lager (EIA) …"
@@ -27,7 +29,7 @@ $PY -m setups.fetch.gamma || echo "[update] gamma-fetch feilet, fortsetter."
 echo "[update] henter SPX dark-pool/gamma (SqueezeMetrics DIX/GEX) …"
 $PY -m setups.fetch.squeeze || echo "[update] SqueezeMetrics-fetch feilet, fortsetter."
 echo "[update] henter ferske priser (cTrader) …"
-$PY -m setups.ctrader_prices GOLD EURUSD Coffee --years 1 || echo "[update] pris-fetch feilet, fortsetter."
+$PY -m setups.ctrader_prices --all --years 1 || echo "[update] pris-fetch feilet, fortsetter."
 
 echo "[update] vasker pris-data (skala-glitcher) …"
 $PY -m setups.clean || echo "[update] datavask feilet, fortsetter."

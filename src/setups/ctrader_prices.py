@@ -268,9 +268,17 @@ def fetch_and_store(symbols: Sequence[str], years: int = 15, host_kind: str = "d
     return counts
 
 
+def fingerprint_tickers() -> list[str]:
+    """Skilling-tickere for alle instrumenter med fingerprint (ett sted å vedlikeholde)."""
+    from setups.score.engine import FINGERPRINT_DIR, load_fingerprint
+    return [load_fingerprint(p.stem)["ticker"] for p in sorted(FINGERPRINT_DIR.glob("*.yaml"))]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Hent read-only D1-OHLC fra Skilling (cTrader).")
-    ap.add_argument("symbols", nargs="+", help="Skilling-tickere, f.eks. GOLD EURUSD COFFEE")
+    ap.add_argument("symbols", nargs="*", help="Skilling-tickere, f.eks. GOLD EURUSD COFFEE")
+    ap.add_argument("--all", action="store_true",
+                    help="hent alle tickere som har et fingerprint i config/instruments/")
     ap.add_argument("--years", type=int, default=15, help="antall chunk-vinduer bakover")
     ap.add_argument("--host", choices=["demo", "live"], default="demo")
     ap.add_argument("--period", default="D1", help="trendbar-periode (D1, H1, M30, …)")
@@ -278,7 +286,12 @@ def main() -> None:
     ap.add_argument("--db", default=str(store.DEFAULT_DB_PATH))
     args = ap.parse_args()
 
-    counts = fetch_and_store(args.symbols, years=args.years, host_kind=args.host,
+    symbols = list(args.symbols)
+    if args.all:
+        symbols += [t for t in fingerprint_tickers() if t not in symbols]
+    if not symbols:
+        ap.error("oppgi minst én ticker, eller --all")
+    counts = fetch_and_store(symbols, years=args.years, host_kind=args.host,
                              db_path=args.db, period_name=args.period, chunk_days=args.chunk_days)
     print(f"Hentet {args.period}-OHLC:")
     for sym, n in counts.items():

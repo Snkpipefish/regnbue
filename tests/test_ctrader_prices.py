@@ -51,3 +51,11 @@ def test_store_bars_persists_and_dedupes(tmp_path):
     with store.connect(db) as conn:
         rows = conn.execute("SELECT ts,close FROM prices ORDER BY ts").fetchall()
     assert len(rows) == 2  # duplikat kollapset
+
+
+def test_fingerprint_tickers_covers_every_instrument():
+    from setups.ctrader_prices import fingerprint_tickers
+    from setups.score.engine import FINGERPRINT_DIR
+    tickers = fingerprint_tickers()
+    assert len(tickers) == len(list(FINGERPRINT_DIR.glob("*.yaml")))
+    assert {"GOLD", "OIL WTI", "Bitcoin"} <= set(tickers)

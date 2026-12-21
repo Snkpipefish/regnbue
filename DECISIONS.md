@@ -77,6 +77,13 @@ Endres bare ved bevisst ny beslutning. Format: dato — valg — kort begrunnels
   30–120d). Retnings-«setups» har ingen påvist edge. Ikke tving publisering. Reell verdi = scenario-fordeling
   + (diversifisert) trendfølging. systemd-timeren deaktivert (ressurssparing).
 
+- **2026-12-21 — Løpende påfyll fra bedrock.db er tillatt (presisering av «seedes engangs»).**
+  Engangs-regelen gjelder historikk-backfill. Serier uten egen henter (COT, OVX, NOAA_ONI, UNICA, ANP)
+  fylles på ved at `update.sh` kjører den idempotente, lese-only `setups.seed` hver gang; bedrocks egne
+  timere holder kilden fersk. Alternativet (egne CFTC-/Yahoo-hentere) ville duplisert innhenting.
+  FRED-serier hentes fortsatt direkte (`fetch.fred`). Drivere på daglige kilder skal ha ferskhets-gate
+  så stoppet innhenting gir NA, ikke stille utdatert bias (`etf_flow`, `gamma_regime`).
+
 ## Uavklart (ikke låst ennå)
 - Bør scenario-fordelingen erstatte «setups» som hovedprodukt i UI-et?
 - Kovariat-betinget foundation-modell (Moirai) — utsatt; vårt bevis tilsier liten gevinst.
