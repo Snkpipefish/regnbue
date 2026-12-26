@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T19:07:18Z",
-  "as_of": "2026-12-23",
+  "generated": "2026-12-26T10:27:32Z",
+  "as_of": "2026-12-24",
   "signals": [
     {
       "instrument": "Silver",
@@ -800,85 +800,6 @@
       ]
     },
     {
-      "instrument": "ETHUSD",
-      "ticker": "Ethereum",
-      "direction": "LONG",
-      "grade": "B",
-      "score": 0.3099,
-      "published": false,
-      "entry": 1548.01,
-      "sl": 1504.881429,
-      "tp": 1589.08,
-      "rr": 0.952,
-      "atr": 86.257143,
-      "reject_reason": "R:R 0.95 < 1.5; base-rate: hit-rate nedre CI 38% < 55%; expectancy +0.03R < 0.30R; expectancy CI inkluderer ≤0 (-0.31R)",
-      "base_rate": {
-        "n": 42,
-        "hit_rate": 0.5476,
-        "hit_rate_ci": [
-          0.377,
-          0.7077
-        ],
-        "expectancy_r": 0.0347,
-        "expectancy_ci": [
-          -0.3085,
-          0.378
-        ],
-        "passes": false,
-        "reason": "hit-rate nedre CI 38% < 55%; expectancy +0.03R < 0.30R; expectancy CI inkluderer ≤0 (-0.31R)",
-        "n_eff": 31
-      },
-      "scenario": {
-        "engine": "scenario",
-        "n_paths": 2000,
-        "prob_tp": 0.5305,
-        "prob_sl": 0.4695,
-        "prob_time": 0.0,
-        "expectancy_r": -0.0179,
-        "expectancy_ci": [
-          -0.0607,
-          0.0248
-        ],
-        "horizon": 30,
-        "cone": {
-          "p05": -0.3173,
-          "p25": -0.1251,
-          "median": 0.0323,
-          "p75": 0.2283,
-          "p95": 0.5961,
-          "prob_up": 0.545
-        }
-      },
-      "data_quality": "ok",
-      "history_years": 11.4,
-      "drivers": [
-        {
-          "name": "momentum",
-          "ok": true,
-          "score": -0.915,
-          "detail": "DTWEXBGS 21d-endring +2.74 (z=+1.56)"
-        },
-        {
-          "name": "level_percentile",
-          "ok": true,
-          "score": 0.5531,
-          "detail": "VIXCLS nivå 15.7 = p22"
-        },
-        {
-          "name": "cot_spec_net_percentile",
-          "ok": true,
-          "score": 0.9872,
-          "detail": "ETHUSD spec-net p99"
-        },
-        {
-          "name": "gamma_regime",
-          "ok": true,
-          "score": 0.5453,
-          "detail": "eth long-gamma pin 1627 vs spot 1511 (+7.6%)"
-        }
-      ]
-    },
-    {
       "instrument": "Nasdaq",
       "ticker": "US100",
       "direction": "SHORT",
@@ -1110,85 +1031,6 @@
       ]
     },
     {
-      "instrument": "BTCUSD",
-      "ticker": "Bitcoin",
-      "direction": "LONG",
-      "grade": "NONE",
-      "score": 0.237,
-      "published": false,
-      "entry": 48597.7,
-      "sl": 45032.802679,
-      "tp": 51068.2,
-      "rr": 0.693,
-      "atr": 2354.789286,
-      "reject_reason": "ingen grade (for svakt signal); R:R 0.69 < 1.5; base-rate: for få uavhengige analoger (n_eff=17 < 30; n=24); hit-rate nedre CI 25% < 55%; expectancy -0.22R < 0.30R; expectancy CI inkluderer ≤0 (-0.63R)",
-      "base_rate": {
-        "n": 24,
-        "hit_rate": 0.4583,
-        "hit_rate_ci": [
-          0.252,
-          0.6801
-        ],
-        "expectancy_r": -0.2227,
-        "expectancy_ci": [
-          -0.6253,
-          0.18
-        ],
-        "passes": false,
-        "reason": "for få uavhengige analoger (n_eff=17 < 30; n=24); hit-rate nedre CI 25% < 55%; expectancy -0.22R < 0.30R; expectancy CI inkluderer ≤0 (-0.63R)",
-        "n_eff": 17
-      },
-      "scenario": {
-        "engine": "scenario",
-        "n_paths": 2000,
-        "prob_tp": 0.6245,
-        "prob_sl": 0.3745,
-        "prob_time": 0.001,
-        "expectancy_r": 0.0175,
-        "expectancy_ci": [
-          -0.0185,
-          0.0536
-        ],
-        "horizon": 30,
-        "cone": {
-          "p05": -0.3222,
-          "p25": -0.1234,
-          "median": 0.0295,
-          "p75": 0.21,
-          "p95": 0.5415,
-          "prob_up": 0.54
-        }
-      },
-      "data_quality": "kort_historikk",
-      "history_years": 6.6,
-      "drivers": [
-        {
-          "name": "momentum",
-          "ok": true,
-          "score": -0.915,
-          "detail": "DTWEXBGS 21d-endring +2.74 (z=+1.56)"
-        },
-        {
-          "name": "level_percentile",
-          "ok": true,
-          "score": 0.5531,
-          "detail": "VIXCLS nivå 15.7 = p22"
-        },
-        {
-          "name": "cot_spec_net_percentile",
-          "ok": true,
-          "score": 0.9231,
-          "detail": "BTCUSD spec-net p96"
-        },
-        {
-          "name": "gamma_regime",
-          "ok": true,
-          "score": 0.0,
-          "detail": "btc short-gamma (forsterkende) → ingen pin"
-        }
-      ]
-    },
-    {
       "instrument": "AUDUSD",
       "ticker": "AUDUSD",
       "direction": "SHORT",
@@ -1268,6 +1110,85 @@
       ]
     },
     {
+      "instrument": "BTCUSD",
+      "ticker": "Bitcoin",
+      "direction": "LONG",
+      "grade": "NONE",
+      "score": 0.204,
+      "published": false,
+      "entry": 49814.34,
+      "sl": 45027.181429,
+      "tp": 51068.2,
+      "rr": 0.262,
+      "atr": 2377.274286,
+      "reject_reason": "ingen grade (for svakt signal); R:R 0.26 < 1.5; base-rate: for få uavhengige analoger (n_eff=19 < 30; n=27); expectancy -0.04R < 0.30R; expectancy CI inkluderer ≤0 (-0.27R)",
+      "base_rate": {
+        "n": 27,
+        "hit_rate": 0.7778,
+        "hit_rate_ci": [
+          0.5543,
+          0.9078
+        ],
+        "expectancy_r": -0.041,
+        "expectancy_ci": [
+          -0.2728,
+          0.1908
+        ],
+        "passes": false,
+        "reason": "for få uavhengige analoger (n_eff=19 < 30; n=27); expectancy -0.04R < 0.30R; expectancy CI inkluderer ≤0 (-0.27R)",
+        "n_eff": 19
+      },
+      "scenario": {
+        "engine": "scenario",
+        "n_paths": 2000,
+        "prob_tp": 0.733,
+        "prob_sl": 0.265,
+        "prob_time": 0.002,
+        "expectancy_r": -0.1012,
+        "expectancy_ci": [
+          -0.1259,
+          -0.0765
+        ],
+        "horizon": 30,
+        "cone": {
+          "p05": -0.3185,
+          "p25": -0.1353,
+          "median": 0.0204,
+          "p75": 0.2023,
+          "p95": 0.5403,
+          "prob_up": 0.531
+        }
+      },
+      "data_quality": "kort_historikk",
+      "history_years": 6.6,
+      "drivers": [
+        {
+          "name": "momentum",
+          "ok": true,
+          "score": -0.915,
+          "detail": "DTWEXBGS 21d-endring +2.74 (z=+1.56)"
+        },
+        {
+          "name": "level_percentile",
+          "ok": true,
+          "score": 0.5518,
+          "detail": "VIXCLS nivå 15.7 = p22"
+        },
+        {
+          "name": "cot_spec_net_percentile",
+          "ok": true,
+          "score": 0.8333,
+          "detail": "BTCUSD spec-net p92"
+        },
+        {
+          "name": "gamma_regime",
+          "ok": true,
+          "score": 0.0,
+          "detail": "btc short-gamma (forsterkende) → ingen pin"
+        }
+      ]
+    },
+    {
       "instrument": "Cocoa",
       "ticker": "Cocoa",
       "direction": "SHORT",
@@ -1337,6 +1258,85 @@
           "ok": true,
           "score": -0.9615,
           "detail": "Cocoa spec-net p2"
+        }
+      ]
+    },
+    {
+      "instrument": "ETHUSD",
+      "ticker": "Ethereum",
+      "direction": "LONG",
+      "grade": "NONE",
+      "score": 0.19,
+      "published": false,
+      "entry": 1586.32,
+      "sl": 1515.48875,
+      "tp": 1725.31,
+      "rr": 1.962,
+      "atr": 87.925,
+      "reject_reason": "ingen grade (for svakt signal); base-rate: hit-rate nedre CI 27% < 55%; expectancy +0.12R < 0.30R; expectancy CI inkluderer ≤0 (-0.31R)",
+      "base_rate": {
+        "n": 60,
+        "hit_rate": 0.4,
+        "hit_rate_ci": [
+          0.2677,
+          0.5487
+        ],
+        "expectancy_r": 0.123,
+        "expectancy_ci": [
+          -0.3082,
+          0.5543
+        ],
+        "passes": false,
+        "reason": "hit-rate nedre CI 27% < 55%; expectancy +0.12R < 0.30R; expectancy CI inkluderer ≤0 (-0.31R)",
+        "n_eff": 43
+      },
+      "scenario": {
+        "engine": "scenario",
+        "n_paths": 2000,
+        "prob_tp": 0.4305,
+        "prob_sl": 0.566,
+        "prob_time": 0.0035,
+        "expectancy_r": 0.2033,
+        "expectancy_ci": [
+          0.1393,
+          0.2672
+        ],
+        "horizon": 30,
+        "cone": {
+          "p05": -0.3133,
+          "p25": -0.1269,
+          "median": 0.0261,
+          "p75": 0.2201,
+          "p95": 0.6074,
+          "prob_up": 0.543
+        }
+      },
+      "data_quality": "ok",
+      "history_years": 11.4,
+      "drivers": [
+        {
+          "name": "momentum",
+          "ok": true,
+          "score": -0.915,
+          "detail": "DTWEXBGS 21d-endring +2.74 (z=+1.56)"
+        },
+        {
+          "name": "level_percentile",
+          "ok": true,
+          "score": 0.5518,
+          "detail": "VIXCLS nivå 15.7 = p22"
+        },
+        {
+          "name": "cot_spec_net_percentile",
+          "ok": true,
+          "score": 0.7949,
+          "detail": "ETHUSD spec-net p90"
+        },
+        {
+          "name": "gamma_regime",
+          "ok": true,
+          "score": 0.0,
+          "detail": "eth short-gamma (forsterkende) → ingen pin"
         }
       ]
     },
