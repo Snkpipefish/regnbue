@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-27T12:19:00Z",
+  "generated": "2026-12-27T18:17:48Z",
   "as_of": "2026-12-25",
   "signals": [
     {
@@ -612,7 +612,7 @@
         {
           "name": "rainfall_anomaly",
           "ok": true,
-          "score": 0.5307,
+          "score": 0.5308,
           "detail": "brazil_cs_cane 30d-nedbør vått z=+1.59"
         },
         {
